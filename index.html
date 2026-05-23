@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Plumbing | 24/7 Emergency Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-blue: #0A2540;
+            --secondary-blue: #1D4E89;
+            --accent-orange: #FF6B35;
+            --accent-hover: #E85A28;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --border: #E0E0E0;
+            --success: #28A745;
+            --shadow: 0 10px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .hidden { display: none !important; }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600;
+            cursor: pointer; border: none; transition: var(--transition); text-align: center;
+        }
+        .btn-primary { background-color: var(--accent-orange); color: white; }
+        .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .btn-secondary { background-color: var(--primary-blue); color: white; }
+        .btn-secondary:hover { background-color: var(--secondary-blue); }
+        .btn-outline { border: 2px solid var(--primary-blue); color: var(--primary-blue); background: transparent; }
+        .btn-outline:hover { background: var(--primary-blue); color: white; }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky; top: 0; background: var(--bg-white); box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo i { color: var(--accent-orange); }
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { font-weight: 600; transition: var(--transition); color: var(--primary-blue); }
+        nav a:hover { color: var(--accent-orange); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* --- Sections & Layout --- */
+        section { padding: 80px 5%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-header p { color: var(--text-light); font-size: 1.1rem; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.9)), url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white; text-align: center; padding: 120px 5%;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .trust-badges { display: flex; justify-content: center; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+        .badge { background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(5px); }
+
+        /* --- Services & Pricing --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-white); padding: 30px; border-radius: 10px; box-shadow: var(--shadow); transition: var(--transition); text-align: center; }
+        .card:hover { transform: translateY(-10px); }
+        .card i { font-size: 3rem; color: var(--secondary-blue); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 15px; color: var(--primary-blue); }
+
+        /* --- Postcode Checker --- */
+        .postcode-box { background: var(--secondary-blue); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: -40px 5% 40px; position: relative; z-index: 10; box-shadow: var(--shadow); }
+        .postcode-form { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .postcode-form input { padding: 12px; border: none; border-radius: 6px; width: 250px; font-size: 1rem; }
+
+        /* --- FAQ --- */
+        .faq-item { background: var(--bg-white); margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
+        .faq-q { padding: 20px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--primary-blue); }
+        .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-light); }
+        .faq-item.active .faq-a { padding: 20px; max-height: 500px; border-top: 1px solid var(--border); }
+        .faq-item.active .faq-q i { transform: rotate(180deg); }
+
+        /* --- Booking Form --- */
+        .booking-section { background: var(--bg-white); }
+        .booking-container { max-width: 800px; margin: 0 auto; background: var(--bg-light); padding: 40px; border-radius: 10px; border: 1px solid var(--border); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-weight: 600; font-size: 0.9rem; color: var(--primary-blue); }
+        input, select, textarea { padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; }
+        input:focus, select:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.1); }
+        #price-estimate { font-weight: bold; color: var(--success); margin-top: 5px; display: block; }
+
+        /* --- Portal / Confirmation --- */
+        .portal-header { background: var(--primary-blue); color: white; padding: 40px 5%; margin-bottom: 40px; }
+        .booking-list { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-height: 50vh; }
+        .booking-card { background: var(--bg-white); padding: 25px; border-radius: 10px; box-shadow: var(--shadow); border-left: 5px solid var(--accent-orange); display: flex; justify-content: space-between; align-items: center; }
+        .status-badge { padding: 5px 12px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; }
+        .status-Pending { background: #FFF3CD; color: #856404; }
+        .status-Confirmed { background: #D4EDDA; color: #155724; }
+        .confirmation-box { text-align: center; max-width: 600px; margin: 100px auto; padding: 50px; background: var(--bg-white); border-radius: 10px; box-shadow: var(--shadow); }
+
+        /* --- Footer & Chat --- */
+        footer { background: var(--primary-blue); color: white; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-grid h4 { margin-bottom: 20px; color: var(--accent-orange); }
+        .footer-grid ul li { margin-bottom: 10px; }
+        .footer-grid ul li a:hover { color: var(--accent-orange); }
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--accent-orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow); z-index: 1000; transition: transform 0.3s; }
+        .chat-widget:hover { transform: scale(1.1); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-white); padding: 20px; box-shadow: 0 10px 10px rgba(0,0,0,0.1); }
+            nav.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .booking-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="navigate('home')">
+            <i class="fa-solid fa-wrench"></i> Apex Plumbing
+        </div>
+        <nav id="main-nav">
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#" onclick="navigate('portal')">My Bookings</a>
+            <a href="tel:+18005551234"><i class="fa-solid fa-phone"></i> 1-800-555-1234</a>
+            <a href="#book-now" class="btn btn-primary nav-link">Book Now</a>
+        </nav>
+        <i class="fa-solid fa-bars mobile-menu-btn" onclick="toggleMenu()"></i>
+    </header>
+
+    <div id="view-home">
+        
+        <section class="hero">
+            <h1>24/7 Emergency Plumbing Services</h1>
+            <p>Fast, reliable, and licensed professionals at your door when you need them most. No hidden fees, just honest work.</p>
+            <a href="#book-now" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 30px;">Request Service Now</a>
+            
+            <div class="trust-badges">
+                <div class="badge"><i class="fa-solid fa-check-circle"></i> Fully Licensed</div>
+                <div class="badge"><i class="fa-solid fa-shield-alt"></i> Insured</div>
+                <div class="badge"><i class="fa-solid fa-clock"></i> Same-Day Service</div>
+            </div>
+        </section>
+
+        <div class="postcode-box">
+            <h3>Do we serve your area?</h3>
+            <p>Enter your zip/postcode to check our service coverage.</p>
+            <div class="postcode-form">
+                <input type="text" id="postcode-input" placeholder="e.g. 90210">
+                <button class="btn btn-primary" onclick="checkPostcode()">Check Area</button>
+            </div>
+            <p id="postcode-result" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+
+        <section id="services">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive plumbing solutions for residential and commercial properties.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fa-solid fa-faucet-drip"></i>
+                    <h3>Emergency Repairs</h3>
+                    <p>Burst pipes, severe leaks, and overflowing toilets handled 24/7.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-fire-burner"></i>
+                    <h3>Water Heaters</h3>
+                    <p>Installation, repair, and maintenance for traditional and tankless heaters.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-sink"></i>
+                    <h3>Drain Cleaning</h3>
+                    <p>Professional snaking and hydro-jetting to clear stubborn clogs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" style="background: var(--bg-white);">
+            <div class="section-header">
+                <h2>Transparent Pricing</h2>
+                <p>No surprises. Know what to expect before we start.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" style="border: 2px solid var(--border);">
+                    <h3>Service Call</h3>
+                    <div style="font-size: 2.5rem; color: var(--primary-blue); font-weight: bold; margin: 15px 0;">$49</div>
+                    <p>Waived with any repair. Includes dispatch and comprehensive diagnosis.</p>
+                </div>
+                <div class="card" style="border: 2px solid var(--accent-orange); transform: scale(1.05);">
+                    <h3>Standard Repair</h3>
+                    <div style="font-size: 2.5rem; color: var(--primary-blue); font-weight: bold; margin: 15px 0;">$150+</div>
+                    <p>Faucets, minor leaks, and toilet repairs. Price includes standard parts.</p>
+                </div>
+                <div class="card" style="border: 2px solid var(--border);">
+                    <h3>Emergency Line</h3>
+                    <div style="font-size: 2.5rem; color: var(--primary-blue); font-weight: bold; margin: 15px 0;">$99</div>
+                    <p>After-hours priority dispatch fee. Arrive within 60 minutes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Do you charge extra for weekends? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-a">No, we offer standard pricing 7 days a week from 7 AM to 7 PM. After-hours emergency fees apply outside this window.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Are your plumbers licensed? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-a">Yes, all our technicians are fully licensed, bonded, and insured, and undergo regular background checks.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Do you offer warranties? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-a">Absolutely. We provide a 1-year warranty on all parts and labor for installations and repairs.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="book-now" class="booking-section">
+            <div class="section-header">
+                <h2>Request Service</h2>
+                <p>Fill out the form below and we will confirm your appointment shortly.</p>
+            </div>
+            <div class="booking-container">
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="bf-fname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="bf-lname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="bf-phone" required pattern="[0-9\-+\s\(\)]+" placeholder="(555) 555-5555">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="bf-email" required>
+                        </div>
+                        <div class="form-group full">
+                            <label>Service Address</label>
+                            <input type="text" id="bf-address" required placeholder="123 Main St, City, Zip">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Needed</label>
+                            <select id="bf-service" required onchange="updatePriceEstimate()">
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="Emergency Repair" data-price="$150 - $300">Emergency Leak/Repair</option>
+                                <option value="Drain Cleaning" data-price="$99 - $199">Drain Cleaning</option>
+                                <option value="Water Heater" data-price="$200+ (Labor)">Water Heater Service</option>
+                                <option value="Inspection/Quote" data-price="$49 (Waived if hired)">General Inspection / Quote</option>
+                            </select>
+                            <span id="price-estimate"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" id="bf-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time Slot</label>
+                            <select id="bf-time" required>
+                                <option value="Morning (8AM - 12PM)">Morning (8AM - 12PM)</option>
+                                <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+                                <option value="Evening (4PM - 8PM)">Evening (4PM - 8PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Describe the issue (Optional)</label>
+                            <textarea id="bf-notes" rows="3"></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">Confirm Booking Request</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-confirmation" class="hidden">
+        <section style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+            <div class="confirmation-box">
+                <i class="fa-solid fa-circle-check" style="font-size: 4rem; color: var(--success); margin-bottom: 20px;"></i>
+                <h2 style="color: var(--primary-blue); margin-bottom: 10px;">Booking Request Received!</h2>
+                <p>Your reference number is: <strong id="conf-ref" style="font-size: 1.2rem;">#00000</strong></p>
+                <p style="margin: 20px 0; color: var(--text-light);">We will call you at <strong id="conf-phone"></strong> within 15 minutes to confirm the technician dispatch.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                    <button class="btn btn-outline" onclick="navigate('home')">Back to Home</button>
+                    <button class="btn btn-primary" onclick="navigate('portal')">View My Bookings</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-portal" class="hidden">
+        <div class="portal-header">
+            <h1 style="text-align: center;">My Bookings</h1>
+            <p style="text-align: center; margin-top: 10px; opacity: 0.8;">Manage your service appointments</p>
+        </div>
+        <section style="padding-top: 0;">
+            <div class="booking-list" id="portal-list">
+                </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="navigate('home')">Book New Service</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 15px;"><i class="fa-solid fa-wrench"></i> Apex Plumbing</h2>
+                <p>Your trusted local plumbing experts, available 24/7 for all your residential and commercial needs.</p>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fa-solid fa-phone"></i> 1-800-555-1234</li>
+                    <li><i class="fa-solid fa-envelope"></i> service@apexplumbing.demo</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Plumber Way, Cityville</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Hours</h4>
+                <ul>
+                    <li>Standard: Mon-Sun, 7am - 7pm</li>
+                    <li>Emergency: 24/7 / 365 Days</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p>&copy; 2026 Apex Plumbing. Fictional Demo Application.</p>
+        </div>
+    </footer>
+
+    <div class="chat-widget" onclick="alert('Live Chat Representative: Hello! How can I help you with your plumbing needs today? (This is a mock interaction)')">
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+
+    <script>
+        // --- Navigation & View Management ---
+        const views = {
+            home: document.getElementById('view-home'),
+            confirmation: document.getElementById('view-confirmation'),
+            portal: document.getElementById('view-portal')
+        };
+
+        function navigate(viewName) {
+            Object.values(views).forEach(v => v.classList.add('hidden'));
+            views[viewName].classList.remove('hidden');
+            window.scrollTo(0, 0);
+            
+            if(viewName === 'portal') {
+                renderPortal();
+            }
+            // Close mobile menu if open
+            document.getElementById('main-nav').classList.remove('active');
+        }
+
+        // --- Mobile Menu Toggle ---
+        function toggleMenu() {
+            document.getElementById('main-nav').classList.toggle('active');
+        }
+
+        // Close mobile menu on nav link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('main-nav').classList.remove('active');
+                if (views.home.classList.contains('hidden')) {
+                    navigate('home');
+                }
+            });
+        });
+
+        // --- FAQ Accordion ---
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // --- Form Logic & Constraints ---
+        // Set minimum date to today
+        const dateInput = document.getElementById('bf-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        function updatePriceEstimate() {
+            const select = document.getElementById('bf-service');
+            const priceDisplay = document.getElementById('price-estimate');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if(selectedOption.value) {
+                priceDisplay.innerText = "Estimated Cost: " + selectedOption.getAttribute('data-price');
+            } else {
+                priceDisplay.innerText = "";
+            }
+        }
+
+        // --- Postcode Checker ---
+        function checkPostcode() {
+            const input = document.getElementById('postcode-input').value.trim();
+            const result = document.getElementById('postcode-result');
+            
+            if(input.length < 4) {
+                result.style.color = 'red';
+                result.innerText = "Please enter a valid zip/postcode.";
+                return;
+            }
+            
+            // Mock logic: Assume postcodes starting with 9 are outside service area, rest are inside
+            if(input.startsWith('9')) {
+                result.style.color = '#E85A28';
+                result.innerText = `Sorry, ${input} is currently outside our standard service area. Call us for special accommodations.`;
+            } else {
+                result.style.color = '#28A745';
+                result.innerHTML = `<i class="fa-solid fa-check"></i> Great news! ${input} is in our service area.`;
+            }
+        }
+
+        // --- Booking Data Management (localStorage) ---
+        function getBookings() {
+            const stored = localStorage.getItem('apex_bookings');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveBooking(booking) {
+            const bookings = getBookings();
+            bookings.unshift(booking); // Add to beginning
+            localStorage.setItem('apex_bookings', JSON.stringify(bookings));
+        }
+
+        function cancelBooking(id) {
+            if(confirm('Are you sure you want to cancel this booking?')) {
+                let bookings = getBookings();
+                bookings = bookings.map(b => b.id === id ? {...b, status: 'Cancelled'} : b);
+                localStorage.setItem('apex_bookings', JSON.stringify(bookings));
+                renderPortal(); // Re-render
+            }
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            
+            // Generate mock ID
+            const bookingId = 'APX-' + Math.floor(10000 + Math.random() * 90000);
+            const phone = document.getElementById('bf-phone').value;
+            
+            const newBooking = {
+                id: bookingId,
+                dateSubmitted: new Date().toLocaleDateString(),
+                serviceDate: document.getElementById('bf-date').value,
+                timeSlot: document.getElementById('bf-time').value,
+                service: document.getElementById('bf-service').value,
+                address: document.getElementById('bf-address').value,
+                phone: phone,
+                status: 'Pending'
+            };
+
+            saveBooking(newBooking);
+
+            // Update confirmation view
+            document.getElementById('conf-ref').innerText = bookingId;
+            document.getElementById('conf-phone').innerText = phone;
+            
+            // Clear form
+            e.target.reset();
+            document.getElementById('price-estimate').innerText = "";
+
+            navigate('confirmation');
+        }
+
+        // --- Render Portal Data ---
+        function renderPortal() {
+            const list = document.getElementById('portal-list');
+            const bookings = getBookings();
+            
+            list.innerHTML = '';
+            
+            if(bookings.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align: center; padding: 50px; background: white; border-radius: 10px;">
+                        <i class="fa-solid fa-calendar-xmark" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3>No Bookings Found</h3>
+                        <p style="color: var(--text-light);">You haven't made any service requests yet.</p>
+                    </div>`;
+                return;
+            }
+
+            bookings.forEach(b => {
+                let statusClass = 'status-Pending';
+                let actionBtn = `<button class="btn btn-outline" style="padding: 5px 15px; font-size: 0.9rem;" onclick="cancelBooking('${b.id}')">Cancel</button>`;
+                
+                if(b.status === 'Cancelled') {
+                    statusClass = 'status-Pending'; // Reuse styling for demo
+                    actionBtn = `<span style="color: var(--text-light); font-size: 0.9rem;">Cancelled</span>`;
+                }
+
+                const html = `
+                    <div class="booking-card" style="${b.status === 'Cancelled' ? 'opacity: 0.6; border-left-color: #ccc;' : ''}">
+                        <div>
+                            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: var(--primary-blue); font-size: 1.1rem;">${b.service}</strong>
+                                <span class="status-badge ${statusClass}">${b.status}</span>
+                            </div>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 5px;">
+                                <i class="fa-solid fa-hashtag"></i> Ref: ${b.id} | Booked on ${b.dateSubmitted}
+                            </p>
+                            <p><strong>Date:</strong> ${b.serviceDate} | <strong>Time:</strong> ${b.timeSlot}</p>
+                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">
+                                <i class="fa-solid fa-location-dot"></i> ${b.address}
+                            </p>
+                        </div>
+                        <div>
+                            ${actionBtn}
+                        </div>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', html);
+            });
+        }
+    </script>
+</body>
+</html>
